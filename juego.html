@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salto de obstáculos — eventos y ranking</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>salto de obstáculos</h1>
+    <p class="subtitle">
+      Cada acción relevante genera un <strong>evento</strong> que se
+      <strong>acumula</strong> durante la partida. Puedes enviar el resumen a un servidor para
+      rankings (configura la URL abajo).
+    </p>
+
+    <div class="layout">
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="480" height="280" aria-label="Área de juego"></canvas>
+        <div class="hud">
+          <span class="score">Puntos: <span id="puntosHud">0</span></span>
+          <span class="hint">Espacio / clic — saltar · Nueva partida al perder</span>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2>Eventos de esta partida</h2>
+        <ul class="event-list" id="listaEventos"></ul>
+
+        <div class="config">
+          <label for="serverUrl">URL del servidor</label>
+          <input
+            type="url"
+            id="serverUrl"
+            placeholder="https://tu-api.com/api/eventos"
+            autocomplete="off"
+          />
+          <label for="playerId" style="margin-top: 0.6rem">ID de jugador (opcional)</label>
+          <input
+            type="text"
+            id="playerId"
+            placeholder="alumno_01"
+            style="
+              width: 100%;
+              padding: 0.5rem 0.6rem;
+              border-radius: 6px;
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              background: #0d1218;
+              color: #e8eef4;
+              font-size: 0.8rem;
+            "
+          />
+          <div class="actions">
+            <button type="button" class="btn-primary" id="btnEnviar">
+              Enviar eventos acumulados al servidor
+            </button>
+            <button type="button" class="btn-secondary" id="btnReiniciarAcum">
+              Vaciar acumulador (sin empezar partida)
+            </button>
+          </div>
+          <div id="logServidor" class="log-area" role="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Contrato JSON enviado: <code>idPartida</code>, <code>playerId</code>, <code>timestamp</code>,
+      <code>eventos</code> (mapa tipo → cantidad), <code>meta</code>. El backend puede sumar por
+      jugador y publicar ranking en tiempo real (WebSockets, SSE, etc.).
+    </footer>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
